@@ -92,7 +92,7 @@ function render(){
   bp.textContent=f(r.b1*100,3)+'%';
   tot.textContent=ok?f(w/r.b1,1)+' g':'—';
   tk.innerHTML=ok?r.items.map((it,i)=>{
-    const g=w*it[1]/r.b1,join=it[0]==='Fragrance'&&r.items[i+1]&&r.items[i+1][0]==='Maltodextrin';
+    const g=w*it[1]/r.b1,join=it[0]==='Fragrance'&&r.items[i+1]&&['Maltodextrin','Mannitol'].includes(r.items[i+1][0]);
     return `<div class="row${join?' join':''}"><span class="nm">${it[0]}</span><span class="pc num">${f(it[1]*100,3)}%</span><span class="g num">${f(g,1)}<i>g</i></span></div>`
   }).join(''):'<div class="empty">הקלידו את משקל ה‑B1 כדי לראות את הכמויות</div>';
 }
